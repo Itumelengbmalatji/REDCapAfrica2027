@@ -117,7 +117,7 @@
     .chair-image-container {
       position: relative;
       width: 240px;
-      height: 280px;
+      height: 280px; /*280*/
       overflow: hidden;
       border-radius: 10px;
       border: 3px solid #B00020;
@@ -129,7 +129,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: 50%;
     }
 
     /* Chair organisation logo */
@@ -262,6 +262,12 @@
       justify-self: center;
     }
 
+    /*increased gap between cards in 3rd row */
+    .committee-pyramid > .tier-members:nth-child(3) {
+      gap: 3.3rem; 
+    }
+    
+
     /* Final member row */
     .committee-pyramid > .tier-members:last-child {
       width: min(1250px, 100%);
@@ -298,25 +304,33 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
 
-    /* Committee photos */
-    .committee-profile-pic {
-      width: 180px;
-      height: 180px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #f0f0f0;
-      border: 3px solid var(--primary-red);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+   /* Committee logos */
+.committee-logo {
+  position: absolute !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  height: 85px !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  transform: none !important;
+  padding: 12px 20px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
 
-    .committee-profile-pic img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+.committee-logo img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+}
 
     /* Committee details */
     .committee-info {
@@ -341,29 +355,30 @@
       color: #ffffff !important;
     }
 
-    /* Committee logos */
-    .committee-logo {
-      position: absolute;
-      z-index: 2;
-      width: 135px;
-      height: 85px;
-      left: 50%;
-      bottom: 0;
-      transform: translateX(-50%);
-      padding: 4px;
-      background: #ffffff;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
+   /* Committee logos */
+.committee-logo {
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: 85px;
+  left: 0;
+  bottom: 0;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
 
-    .committee-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+.committee-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
 
     /* Committee page styles */
     .page-about .section h2 {
@@ -533,7 +548,12 @@
       .tier-members .committee-card {
         width: min(320px, 100%);
       }
-
+      
+       /*increased gap between cards in 3rd row */
+    .committee-pyramid > .tier-members:nth-child(3) {
+      gap: 3.3rem; 
+    }
+      
       .committee-pyramid > .tier-members:last-child {
         width: 100%;
         display: flex;
@@ -606,7 +626,7 @@
 
               <div class="chair-image-container">
                 <img
-                  src="Assets/MapuleN.jpg"
+                  src="Assets/Mapule2.jpg"
                   alt="Mapule Nhlapo"
                   class="chair-message-image"
                 >
@@ -622,39 +642,33 @@
               <h3>Mapule Nhlapho</h3>
 
               <p class="chair-role">
-                Chair
+                Chairperson
               </p>
 
             </div>
 
             <div class="chair-message-side">
-
               <p>
-                It is a pleasure to welcome you to the REDCap Africa
-                Symposium. This gathering brings together researchers,
-                data professionals, developers, and institutions from
-                across the continent to connect, share knowledge, and
-                learn from one another. We hope the symposium creates a
-                valuable space for meaningful conversations and new ideas.
+                Welcome to the REDCap Africa Symposium 2027.
+              </p>
+              
+              <p>
+                It is my pleasure, as Chairperson of the REDCap Africa Consortium, to welcome
+                everyone joining us from across Africa and beyond to this year's symposium.
               </p>
 
               <p>
-                The symposium is an opportunity to celebrate the growing
-                REDCap community in Africa and the important work being
-                done across research and data management. Through
-                presentations, discussions, and collaboration, we aim to
-                encourage the exchange of practical experiences and
-                innovative approaches that can strengthen research across
-                the region.
+                Under the theme, Africa's Health Data Sovereignty, this symposium provides a platform
+                to exchange ideas, showcase innovative applications of REDCap, and discuss ways to
+                support research and data management. We believe that collaboration is key to building
+                lasting capacity and enabling institutions to take greater ownership of their data and
+                digital infrastructure.
               </p>
 
               <p>
-                We are delighted to welcome both returning participants
-                and those joining us for the first time. We hope your time
-                at the symposium is informative, engaging, and filled with
-                opportunities to build new connections. Thank you for
-                being part of this community, and we look forward to
-                sharing a memorable experience together.
+                On behalf of the Organising Committee and the REDCap Africa Consortium, I warmly
+                welcome you to this exciting event. We look forward to learning from one another,
+                fostering new partnerships, and working together to shape the future of REDCap in Africa.
               </p>
 
             </div>
@@ -684,7 +698,7 @@
             <div class="committee-card">
               <div class="committee-profile-pic">
                 <img
-                  src="Assets/person-place.png"
+                  src="Assets/Zekhethelo.jpg"
                   style="object-position: 85% 5%;"
                   alt="Zekhethelo Maseko"
                 >
@@ -706,7 +720,7 @@
             <div class="committee-card">
               <div class="committee-profile-pic">
                 <img
-                  src="Assets/person-place.png"
+                  src="Assets/Khuthadzo Hlongwane.jpg"
                   style="object-position: 85% 5%;"
                   alt="Khuthadzo Hlongwane"
                 >
@@ -718,7 +732,7 @@
 
                 <div class="committee-logo">
                   <img
-                    src="Assets/PHRU.png"
+                    src="Assets/PHRUnew.png"
                     alt="Institution Logo"
                   >
                 </div>
@@ -733,7 +747,7 @@
             <div class="committee-card">
               <div class="committee-profile-pic">
                 <img
-                  src="Assets/person-place.png"
+                  src="Assets/Zandi.jpg"
                   alt="Zandi Mkhonta"
                 >
               </div>
@@ -754,9 +768,30 @@
             <div class="committee-card">
               <div class="committee-profile-pic">
                 <img
-                  src="Assets/person-place.png"
+                  src="Assets/Gideon-Kiprotich.jpg"
                   style="object-position: 50% 5%;"
                   alt="Itumeleng Malatji"
+                >
+              </div>
+
+              <div class="committee-info">
+                <h4>Gideon Kiprotich</h4>
+                <p class="committee-role">Key Member</p>
+
+                <div class="committee-logo">
+                  <img
+                    src="Assets/APHRC-logo.png"
+                    alt="University of the Witwatersrand Logo"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="committee-card">
+              <div class="committee-profile-pic">
+                <img
+                  src="Assets/Itumeleng.jpg"
+                  alt="Gideon Kiprotich"
                 >
               </div>
 
@@ -767,27 +802,6 @@
                 <div class="committee-logo">
                   <img
                     src="Assets/WITSL.svg"
-                    alt="University of the Witwatersrand Logo"
-                  >
-                </div>
-              </div>
-            </div>
-
-            <div class="committee-card">
-              <div class="committee-profile-pic">
-                <img
-                  src="Assets/person-place.png"
-                  alt="Gideon Kiprotich"
-                >
-              </div>
-
-              <div class="committee-info">
-                <h4>Gideon Kiprotich</h4>
-                <p class="committee-role">Key Member</p>
-
-                <div class="committee-logo">
-                  <img
-                    src="Assets/APHRC-V2.png"
                     alt="Institution Logo"
                   >
                 </div>
@@ -797,7 +811,7 @@
             <div class="committee-card">
               <div class="committee-profile-pic">
                 <img
-                  src="Assets/person-place.png"
+                  src="Assets/Floris Swanepoel.jpg"
                   alt="Floris Swanepoel"
                 >
               </div>
@@ -808,7 +822,7 @@
 
                 <div class="committee-logo">
                   <img
-                    src="Assets/PHRU.png"
+                    src="Assets/PHRUnew.png"
                     alt="Institution Logo"
                   >
                 </div>
@@ -823,7 +837,7 @@
             <div class="committee-card">
               <div class="committee-profile-pic">
                 <img
-                  src="Assets/person-place.png"
+                  src="Assets/Hala Cebekhulu.jpeg"
                   style="object-position: 85% 10%;"
                   alt="Halalisile Cebekhulu"
                 >
@@ -835,7 +849,7 @@
 
                 <div class="committee-logo">
                   <img
-                    src="Assets/PHRU.png"
+                    src="Assets/PHRUnew.png"
                     alt="Institution Logo"
                   >
                 </div>
@@ -852,12 +866,12 @@
               </div>
 
               <div class="committee-info">
-                <h4>Amanda Jankowitz</h4>
+                <h4>Naomi Njenga</h4>
                 <p class="committee-role">Key Member</p>
 
                 <div class="committee-logo">
                   <img
-                    src="Assets/WITSL.svg"
+                    src="Assets/APHRC-logo.png"
                     alt="University of the Witwatersrand Logo"
                   >
                 </div>
@@ -867,18 +881,86 @@
             <div class="committee-card">
               <div class="committee-profile-pic">
                 <img
-                  src="Assets/person-place.png"
+                  src="Assets/Jasmaine Genade.jpg"
                   alt="Naomi Njenga"
                 >
               </div>
 
               <div class="committee-info">
-                <h4>Naomi Njenga</h4>
+                <h4>Jasmine Genade</h4>
                 <p class="committee-role">Key Member</p>
 
                 <div class="committee-logo">
                   <img
-                    src="Assets/APHRC-V2.png"
+                    src="Assets/PHRUnew.png"
+                    alt="Institution Logo"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="committee-card">
+              <div class="committee-profile-pic">
+                <img
+                  src="Assets/Phele.jpg"
+                  alt="Phelelani Mpangase"
+                >
+              </div>
+
+              <div class="committee-info">
+                <h4>Phelelani Mpangase</h4>
+                <p class="committee-role">Key Member</p>
+
+                <div class="committee-logo">
+                  <img
+                    src="Assets/WITSL.svg"
+                    alt="Institution Logo"
+                  >
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Members row 3 -->
+          <div class="committee-tier tier-members">
+
+            <div class="committee-card">
+              <div class="committee-profile-pic">
+                <img
+                  src="Assets/person-place.png"
+                  alt="Member Name "
+                >
+              </div>
+
+              <div class="committee-info">
+                <h4>Morris Mbogo</h4>
+                <p class="committee-role">Key Member</p>
+
+                <div class="committee-logo">
+                  <img
+                    src="Assets/APHRC-logo.png"
+                    alt="Institution Logo"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="committee-card">
+              <div class="committee-profile-pic">
+                <img
+                  src="Assets/Eudora Manchu.jpeg"
+                  alt="Member Name "
+                >
+              </div>
+
+              <div class="committee-info">
+                <h4>Eudora Manchu</h4>
+                <p class="committee-role">Key Member</p>
+
+                <div class="committee-logo">
+                  <img
+                    src="Assets/PHRUnew.png"
                     alt="Institution Logo"
                   >
                 </div>
@@ -889,17 +971,38 @@
               <div class="committee-profile-pic">
                 <img
                   src="Assets/person-place.png"
-                  alt="Matsie Phoko"
+                  alt="Member Name "
                 >
               </div>
 
               <div class="committee-info">
-                <h4>Matsie Phoko</h4>
+                <h4>Amanda Jankowitz</h4>
                 <p class="committee-role">Key Member</p>
 
                 <div class="committee-logo">
                   <img
-                    src="Assets/PHRU.png"
+                    src="Assets/WITSL.svg"
+                    alt="Institution Logo"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="committee-card">
+              <div class="committee-profile-pic">
+                <img
+                  src="Assets/Nomhle Maje.jpeg"
+                  alt="Member Name 4"
+                >
+              </div>
+
+              <div class="committee-info">
+                <h4>Nomhle Maje</h4>
+                <p class="committee-role">Key Member</p>
+
+                <div class="committee-logo">
+                  <img
+                    src="Assets/PHRUnew.png"
                     alt="Institution Logo"
                   >
                 </div>

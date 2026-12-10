@@ -5,6 +5,232 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Past Years | REDCap Africa Symposium</title>
   <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    /* Page hero */
+    .about-hero {
+      position: relative;
+      padding: 2.5rem 0;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(128, 0, 22, 0.85) 0%,
+          rgba(176, 0, 32, 0.8) 100%
+        ),
+        url('https://www.redcap.africa/pics/bread-bg.jpg') center / cover no-repeat;
+      color: #ffffff;
+    }
+
+    .about-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-hero h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .about-hero .lead {
+      max-width: 85ch;
+      margin: 0.45rem 0 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Statistics section */
+    .stats-section {
+      padding: 4rem 0;
+    }
+
+    .section-stats {
+      background: #ffffff;
+    }
+
+    .section-stats h2.stats-heading {
+      text-align: center;
+      color: #000000;
+      margin-bottom: 2.5rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    /* Red neon-glass stat cards */
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      border-radius: 10px;
+      min-height: 220px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(182, 0, 0, 0.35);
+      box-shadow:
+        0 0 14px rgba(182, 0, 0, 0.10),
+        0 0 30px rgba(182, 0, 0, 0.05),
+        0 6px 20px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Icon watermark behind the number and label */
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100px 100px;
+      opacity: 0.30;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stat-card-symposia::before {
+      background-image: url('Assets/event-icon.png');
+    }
+
+    .stat-card-attendees::before {
+      background-image: url('Assets/group-icon.png');
+    }
+
+    .stat-card-countries::before {
+      background-image: url('Assets/globe-line-icon.png');
+    }
+
+    .stat-card-institutions::before {
+      background-image: url('Assets/library-icon.png');
+    }
+
+   .stat-card:hover {
+     transform: translateY(-4px);
+    box-shadow:
+      0 0 12px rgba(182, 0, 0, 0.18),
+      0 8px 20px rgba(0, 0, 0, 0.10);
+  }
+    .stat-card span {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #b60000;
+      text-shadow: 0 0 10px rgba(182, 0, 0, 0.3);
+    }
+
+    .stat-card p {
+      position: relative;
+      z-index: 1;
+      margin: 1.9rem 0 0;
+      margin-top: auto;
+      color: #000000;
+      font-weight: 600;
+    }
+
+    /* Past year cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Stack the year cards one above the other, each on its own line */
+    .page-past-years .cards-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      position: relative;
+      isolation: isolate;
+      padding: 24px;
+      margin: 10px;
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: #db0202;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .page-past-years .card {
+      padding: 1rem 4.5rem;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Dark red gradient overlay */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(160deg, rgba(128, 0, 0, 0.40), rgba(10, 0, 0, 0.40));
+    }
+
+    .card-2026 {
+      background-image: url('Assets/RedCap2026.jpeg');
+    }
+
+    .card-2025 {
+      background-image: url('Assets/2025.jpg');
+    }
+
+    .card-2024 {
+      background-image: url('Assets/2024.jpg');
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #fafafa;
+    }
+
+    .page-past-years .card h3 {
+      font-size: 2rem;
+      text-align: center;
+    }
+
+    .card p {
+      margin: 0.9rem 0 0;
+      color: #f0f0f0;
+      font-size: 1.2rem;
+    }
+
+    .page-past-years .card p {
+      text-align: justify;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .cards-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .page-past-years .card {
+        padding: 2.5rem 1.75rem;
+        min-height: unset;
+      }
+    }
+  </style>
 </head>
 <body class="page-past-years">
   <header class="site-header">
@@ -29,12 +255,12 @@
   </header>
 
   <main>
-    <section class="section section-hero-intro">
+    <section class="about-hero">
       <div class="container">
-      <div class = "page-intro" >  
-          <h2>Past Years</h2>
-          <p>A look back at the growth of the REDCap Africa Symposium and the community it brings together.</p>
-      </div>
+        <h1>Past Years</h1>
+        <p class="lead">
+          A look back at the growth of the REDCap Africa Symposium and the community it brings together.
+        </p>
       </div>
     </section>
 
@@ -42,8 +268,8 @@
       <div class="container">
         <h2 class="stats-heading">Symposium Statistics</h2>
         <div class="stats-grid">
-          <div class="stat-card stat-card-symposia"><span>9</span><p>Symposia held</p></div>
-          <div class="stat-card stat-card-attendees"><span>890+</span><p>Attendees</p></div>
+          <div class="stat-card stat-card-symposia"><span>10</span><p>Symposia held</p></div>
+          <div class="stat-card stat-card-attendees"><span>980+</span><p>Attendees</p></div>
           <div class="stat-card stat-card-countries"><span>30+</span><p>Countries represented</p></div>
           <div class="stat-card stat-card-institutions"><span>105+</span><p>Institutions</p></div>
         </div>
@@ -53,19 +279,21 @@
     <section class="section">
       <div class="container container-wide">
         <div class="cards-grid">
+          <article class="card card-2026">
+            <h3>2026: Cape Town, South Africa</h3>
+            <p>Hosted by the University of Cape Town in Cape Town, South Africa. Building on the momentum of previous gatherings, the symposium featured inspiring keynote sessions, hands-on technical workshops, and collaborative discussions focused on advancing data capture, governance, and research innovation across Africa.</p>
+          </article>
           <article class="card card-2025">
             <h3>2025: Durban, South Africa</h3>
-            <p>The 2025 REDCap Africa Symposium was hosted by Africa Health Research Institute (AHRI) in Durban, South Africa, bringing together researchers, data managers, developers, and public health practitioners from across the continent and beyond. The event featured keynote address from international guest speaker Rob Taylor, REDCap Lead Developer from VUMC who shared insights on new and upcoming features on REDCap. This year’s symposium welcomed 84 participants representing 8 countries and 25 institutions, a testament to the symposium’s growing regional and global impact. Key highlights included training workshops that welcomed over 60 delegates from all workshops, which encouraged hands on skill development, knowledge exchange, and new partnerships aimed at strengthening the REDCap ecosystem across Africa.</p>
+            <p>Hosted by the Africa Health Research Institute (AHRI) in Durban, South Africa. The event featured keynote address from international guest speaker Rob Taylor, REDCap Lead Developer from VUMC who shared insights on new and upcoming features on REDCap. The symposium welcomed 84 participants representing 8 countries and 25 institutions, a testament to the symposium’s growing regional and global impact.</p>
           </article>
           <article class="card card-2024">
             <h3>2024: Johannesburg, South Africa</h3>
-            <p>Hosted by Wits University, the 2024 symposium featured keynote speaker Dr Paul Harris and brought together 106 attendees from 6 countries and 13 institutions, helping strengthen the REDCap community across Africa.</p>
+            <p>Hosted by the Biomedical Informatics Division from Wits University, the 2024 symposium featured keynote speaker Dr Paul Harris and brought together 106 attendees from 6 countries and 13 institutions, helping strengthen the REDCap community across Africa.</p>
           </article>
         </div>
       </div>
     </section>
-
-    
   </main>
 
   <footer class="site-footer">
