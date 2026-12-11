@@ -5,40 +5,392 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Venue | REDCap Africa Symposium</title>
   <link rel="stylesheet" href="css/styles.css" />
+
+   <style>
+    /* ---------- Program page ---------- */
+    .program-hero {
+      position: relative;
+      padding: 2.5rem 0;
+      background:
+        linear-gradient(135deg, rgba(128, 0, 22, 0.85) 0%, rgba(176, 0, 32, 0.8) 100%),
+        url('https://www.redcap.africa/pics/bread-bg.jpg') center/cover no-repeat;
+      color: #fff;
+    }
+
+    .program-hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .program-hero h1 {
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      margin: 0 0 0.4rem;
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .program-hero .lead {
+      margin: 0;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .venue-fullscreen-image {
+      width: 100%;
+      height: clamp(420px, 70vh, 700px);
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .venue-fullscreen-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* At-a-glance day strip */
+    .glance {
+      padding: 3rem 0 1rem;
+    }
+
+    .glance h2 {
+      font-size: 1.6rem;
+      margin: 0 0 1.25rem;
+      color: #111;
+    }
+
+    .day-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .day-cell {
+      padding: 1.1rem 1rem;
+      background: #fff;
+      border: 1px solid #eaeaea;
+      border-left: 4px solid #B00020;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    .day-cell .date {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #B00020;
+      font-weight: 700;
+    }
+
+    .day-cell .day-name {
+      display: block;
+      font-size: 1.05rem;
+      color: #111;
+      margin: 0.35rem 0 0.6rem;
+      font-weight: 700;
+    }
+
+    .day-cell ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .day-cell li {
+      font-size: 0.78rem;
+      color: #555;
+      line-height: 1.35;
+    }
+
+    .day-cell li::before {
+      content: '\2022  ';
+      color: #DAA520;
+      font-weight: 700;
+    }
+
+    /* Filter tabs */
+    .track-filter {
+      padding: 3rem 0 1rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e2e2e2;
+      margin-bottom: 2rem;
+    }
+
+    .filter-tab {
+      padding: 0.7rem 1.2rem;
+      border: 1px solid #d1d1d1;
+      background: #fff;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #444;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: #B00020;
+      color: #B00020;
+    }
+
+    .filter-tab.active {
+      background: #B00020;
+      border-color: #B00020;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(182, 0, 0, 0.25);
+    }
+
+    /* Track cards */
+    .track-list {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .track-card {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      background: #fff;
+      border: 1px solid #eaeaea;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .track-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .track-card.hidden {
+      display: none;
+    }
+
+    .track-card-side {
+      background: linear-gradient(160deg, #800016 0%, #B00020 100%);
+      color: #fff;
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .track-card-side::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 60px;
+      height: 60px;
+      background: rgba(218, 165, 32, 0.18);
+      border-bottom-left-radius: 60px;
+    }
+
+    .track-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #DAA520;
+      font-weight: 700;
+    }
+
+    .track-date {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0.3rem 0 0;
+    }
+
+    .track-time {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .track-time::before {
+      content: '\25CB';
+      color: #DAA520;
+      font-size: 0.7rem;
+    }
+
+    .track-card-body {
+      padding: 1.75rem 2rem;
+    }
+
+    .track-card-body h3 {
+      margin: 0 0 0.7rem;
+      font-size: 1.35rem;
+      color: #111;
+    }
+
+    .track-card-body p {
+      margin: 0 0 1.1rem;
+      color: #444;
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .track-audience {
+      display: inline-block;
+      margin: 0 0 0.9rem;
+      padding: 0.3rem 0.7rem;
+      background: #f4efe0;
+      color: #6b4c00;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 999px;
+    }
+
+    .track-details {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 0.55rem 1rem;
+      margin: 0.25rem 0 0;
+      padding: 1rem 0 0;
+      border-top: 1px solid #eee;
+      font-size: 0.9rem;
+    }
+
+    .track-details dt {
+      color: #B00020;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      padding-top: 0.15rem;
+    }
+
+    .track-details dd {
+      margin: 0;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    /* Agenda download link inside each track card */
+    .track-agenda {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: fit-content;
+      margin: 1.25rem 0 0 auto;
+      padding: 0.65rem 1.15rem;
+      background: #666;
+      color: #fff;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .track-agenda:hover {
+      background: #444;
+      transform: translateY(-1px);
+    }
+
+    .track-agenda::after {
+      content: '\2193';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #DAA520;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .day-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .track-card {
+        grid-template-columns: 1fr;
+      }
+
+      .track-card-side {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+      }
+
+      .track-card-side::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .day-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .track-card-side {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo-link" href="index.html">
-        <img class="site-logo" src="Assets/REDCapAfricalogo.png" alt="REDCap Africa Logo" />
-      </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+       <img src="Assets/REDCapAfricalogo.png" alt="REDCap Africa Logo" style="width: 150px; height: auto;" />
+      <button class="menu-toggle" aria-expanded="false" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
       <nav class="site-nav" id="site-nav">
         <a href="index.html">Home</a>
         <a href="about.html">About</a>
-        <a href="venue.html" aria-current="page">Venue</a>
+        <a href="venue.html">Venue</a>
         <a href="program.html">Program</a>
+        <a href="registration.html">Registration</a>
         <a href="abstract.html">Abstracts</a>
         <a href="past-years.html">Past Years</a>
         <a href="contact.html">Contact</a>
-        <a class="nav-cta" href="registration.html">Register</a>
       </nav>
     </div>
   </header>
 
   <main>
+    <section class="program-hero">
+      <div class="container">
+        <h1>Venue & Travel</h1>
+        <p class="lead">Discover sessions, workshops, and networking opportunities.</p>
+      </div>
+    </section>
+    <figure class="venue-fullscreen-image">
+      <img src="Assets/wits biohub.jpeg" alt="Wits BioHub venue">
+    </figure>
     <section class="section section-alt">
       <div class="container">
-        <h2>Venue & Travel</h2>
-        <p>Join us in beautiful Cape Town for the REDCap Africa Symposium 2026 at the Lagoon Beach Hotel & Spa.</p>
+
+        <p>Join us in beautiful Johannesburg for the REDCap Africa Symposium 2027 at the Wits BioHub .</p>
         <div class="feature-list">
           <h3>Symposium Venue</h3>
           <ul>
-            <li>Lagoon Beach Hotel & Spa</li>
-            <li>1 Lagoon Gate Drive, Milnerton, Cape Town, Western Cape</li>
-            <li>South Africa, 7441</li>
+            <li>Wits BioHub </li>
+            <li>36 Boundary Rd, Houghton Estate, Johannesburg</li>
+            <li>South Africa, 2198</li>
           </ul>
           <p><a class="button button-outline" href="https://www.google.com/maps/place/1+Lagoon+Gate+Drive,+Milnerton,+Cape+Town,+7441">View on Google Maps</a></p>
         </div>
@@ -49,14 +401,12 @@
       <div class="container section-grid">
         <div>
           <h2>Accommodation</h2>
-          <p>Attendees requiring accommodation at Lagoon Beach Hotel & Spa at the conference block rate should email the hotel events department to have their booking linked to the symposium rate.</p>
-          <p><strong>Email:</strong> <a href="mailto:events@lagoonbeachhotel.co.za">events@lagoonbeachhotel.co.za</a></p>
+          <p>Attendees requiring accommodation at Wits BioHub  at the conference block rate should email the hotel events department to have their booking linked to the symposium rate.</p>
+          <p><strong>Email:</strong> <a href="mailto:support@witsredcap.co.za">support@witsredcap.co.za</a></p>
         </div>
         <div>
           <h2>Travel Information</h2>
-          <p><strong>Flights:</strong> Fly into Cape Town International Airport (CPT), which offers regular domestic and international routes.</p>
-          <p><strong>Transport:</strong> Ride-hailing services such as Uber and Bolt are available, along with metered taxis and airport shuttle options.</p>
-          <p><strong>Visa:</strong> To request an invitation letter, use the symposium visa form.</p>
+          <p>Johannesburg is served by O.R. Tambo International Airport (JNB), which is approximately 30 minutes away from the Wits BioHub  by car. Attendees are encouraged to arrange transportation in advance.</p>
         </div>
       </div>
     </section>
