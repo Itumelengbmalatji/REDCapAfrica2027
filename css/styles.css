@@ -370,10 +370,9 @@ button {
 }
 
 .picture-placeholder {
-  display: grid;
+ display: grid;
   place-items: center;
   min-height: 260px;
-  aspect-ratio: 4 / 3;
   border: 2px dashed #b89000;
   background: #e5e5e5;
   color: #555;
