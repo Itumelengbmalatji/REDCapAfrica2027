@@ -8,10 +8,15 @@
   <link rel="stylesheet" href="css/styles.css" />
 
   <style>
+    /* Reduce vertical blank spaces between sections on About page */
+    .page-about .section {
+      padding: 1.5rem 0;
+    }
+
     /* About hero */
     .about-hero {
       position: relative;
-      padding: 2.5rem 0;
+      padding: 1.75rem 0;
       background:
         linear-gradient(
           135deg,
@@ -47,7 +52,7 @@
       position: relative;
       max-width: 1100px;
       margin: 0 auto;
-      padding: 3rem;
+      padding: 2rem 2.25rem;
       background: #ffffff;
       border: 1px solid #dddddd;
       border-left: 8px solid #B00020;
@@ -79,7 +84,7 @@
     /* Welcome heading */
     .chair-welcome-heading {
       position: relative;
-      margin: 0 0 2.5rem;
+      margin: 0 0 1.5rem;
       text-align: center;
       font-size: 2rem;
       font-weight: 700;
@@ -101,7 +106,7 @@
     .chair-split-layout {
       display: grid;
       grid-template-columns: 300px 1fr;
-      gap: 3.5rem;
+      gap: 3rem;
       align-items: center;
     }
 
@@ -117,7 +122,7 @@
     .chair-image-container {
       position: relative;
       width: 240px;
-      height: 280px; /*280*/
+      height: 280px;
       overflow: hidden;
       border-radius: 10px;
       border: 3px solid #B00020;
@@ -153,11 +158,12 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      object-position: 90% 40%;
     }
 
     /* Chair name */
     .chair-profile-side h3 {
-      margin: 1.3rem 0 0.25rem;
+      margin: 1.1rem 0 0.25rem;
       font-size: 1.5rem;
       font-weight: 700;
       color: #111111;
@@ -181,9 +187,9 @@
     }
 
     .chair-message-side p {
-      margin: 0 0 1.3rem;
+      margin: 0 0 1.1rem;
       font-size: 1rem;
-      line-height: 1.85;
+      line-height: 1.8;
       text-align: justify;
       color: #222222 !important;
     }
@@ -199,7 +205,7 @@
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
-      padding: 4rem 0;
+      padding: 2.5rem 0;
     }
 
     /* Dark overlay */
@@ -225,55 +231,54 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3rem;
-      margin-top: 2rem;
+      gap: 2rem;
+      margin-top: 1.5rem;
     }
 
     .committee-tier {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 2rem;
+      gap: 1.5rem;
       width: 100%;
     }
 
-    /* Co-chairs and members */
-    .tier-cochairs .committee-card,
-    .tier-members .committee-card {
-      width: 260px;
+    /* Smaller card widths */
+    .page-about .tier-cochairs .committee-card,
+    .page-about .tier-members .committee-card {
+      width: 210px;
     }
 
-    .tier-cochairs,
-    .tier-members {
+    .page-about .tier-cochairs,
+    .page-about .tier-members {
       display: grid;
-      grid-template-columns: repeat(4, 260px);
+      grid-template-columns: repeat(4, 215px);
       justify-content: center;
       gap: 2rem;
     }
 
     /* Centre co-chairs */
-    .tier-cochairs .committee-card:nth-child(1) {
+    .page-about .tier-cochairs .committee-card:nth-child(1) {
       grid-column: 1 / 3;
       justify-self: center;
     }
 
-    .tier-cochairs .committee-card:nth-child(2) {
+    .page-about .tier-cochairs .committee-card:nth-child(2) {
       grid-column: 3 / 5;
       justify-self: center;
     }
 
-    /*increased gap between cards in 3rd row */
-    .committee-pyramid > .tier-members:nth-child(3) {
-      gap: 3.3rem; 
+    /* Gap between cards in 3rd row */
+    .page-about .committee-pyramid > .tier-members:nth-child(3) {
+      gap: 4rem;
     }
-    
 
-    /* Final member row */
-    .committee-pyramid > .tier-members:last-child {
+    /* Final member row: 5 columns */
+    .page-about .committee-pyramid > .tier-members:last-child {
       width: min(1250px, 100%);
-      grid-template-columns: repeat(4, 260px);
-      justify-content: space-between;
-      gap: 0;
+      grid-template-columns: repeat(5, 215px);
+      justify-content: center;
+      gap: 1.5rem;
     }
 
     /* Committee cards */
@@ -293,7 +298,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       transition:
         transform 0.2s ease,
         box-shadow 0.2s ease;
@@ -304,33 +309,11 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     }
 
-   /* Committee logos */
-.committee-logo {
-  position: absolute !important;
-  z-index: 2 !important;
-  width: 100% !important;
-  height: 85px !important;
-  left: 0 !important;
-  bottom: 0 !important;
-  transform: none !important;
-  padding: 12px 20px !important;
-  box-sizing: border-box !important;
-  background: transparent !important;
-  border-radius: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow: hidden !important;
-}
-
-.committee-logo img {
-  width: auto !important;
-  height: auto !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain !important;
-  border-radius: 0 !important;
-}
+    /* Smaller profile picture inside About cards */
+    .page-about .committee-profile-pic {
+      width: 150px;
+      height: 150px;
+    }
 
     /* Committee details */
     .committee-info {
@@ -342,43 +325,46 @@
     }
 
     .committee-info h4 {
-      margin: 0.5rem 0 0.25rem;
-      font-size: 1.2rem;
+      margin: 0.4rem 0 0.2rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: #ffffff !important;
     }
 
     .committee-role {
-      margin: 0 0 0.5rem;
-      font-size: 0.9rem;
+      margin: 0 0 0.4rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: #ffffff !important;
     }
 
-   /* Committee logos */
-.committee-logo {
-  position: absolute;
-  z-index: 2;
-  width: 100%;
-  height: 85px;
-  left: 0;
-  bottom: 0;
-  padding: 10px 20px;
-  box-sizing: border-box;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
+    /* Committee logos */
+    .committee-logo {
+      position: absolute !important;
+      z-index: 2 !important;
+      width: 100% !important;
+      height: 68px !important;
+      left: 0 !important;
+      bottom: 0 !important;
+      transform: none !important;
+      padding: 8px 16px !important;
+      box-sizing: border-box !important;
+      background: transparent !important;
+      border-radius: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      overflow: hidden !important;
+    }
 
-.committee-logo img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
+    .committee-logo img {
+      width: auto !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: contain !important;
+      border-radius: 0 !important;
+    }
 
     /* Committee page styles */
     .page-about .section h2 {
@@ -393,10 +379,10 @@
       color: rgba(255, 255, 255, 0.9);
     }
 
-    /* Uniform card size */
+    /* Smaller uniform card height */
     .page-about .committee-card {
-      min-height: 400px;
-      padding-top: 1.9rem;
+      min-height: 325px;
+      padding: 1.25rem 0.5rem 0.75rem;
     }
 
     /* White logo banner */
@@ -406,14 +392,14 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 85px;
+      height: 68px;
       background: #ffffff;
       border-radius: 0 0 7px 7px;
       z-index: 0;
     }
 
     .page-about .committee-info h4 {
-      min-height: 2.8em;
+      min-height: 2.5em;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -422,7 +408,7 @@
 
     /* Diversity section */
     .diversity-section {
-      padding: 4rem 0;
+      padding: 2.25rem 0;
       text-align: center;
       background: #f5f5f5;
     }
@@ -430,7 +416,7 @@
     .diversity-section h2 {
       position: relative;
       display: inline-block;
-      margin: 0 0 2rem;
+      margin: 0 0 1.75rem;
       font-size: 2.4rem;
       color: #111111;
     }
@@ -460,6 +446,18 @@
       color: #DAA520 !important;
     }
 
+    /* Medium / smaller laptop screens: wrap 5-card row gracefully */
+    @media (max-width: 1180px) {
+      .page-about .tier-cochairs,
+      .page-about .tier-members,
+      .page-about .committee-pyramid > .tier-members:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+      }
+    }
+
     /* Tablet */
     @media (max-width: 950px) {
       .chair-split-layout {
@@ -476,18 +474,18 @@
     /* Mobile */
     @media (max-width: 720px) {
       .chair-welcome-box {
-        padding: 2rem 1.4rem;
+        padding: 1.75rem 1.25rem;
       }
 
       .chair-welcome-heading {
         font-size: 1.7rem;
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
       }
 
       .chair-split-layout {
         display: flex;
         flex-direction: column;
-        gap: 2.5rem;
+        gap: 2rem;
       }
 
       .chair-image-container {
@@ -506,7 +504,7 @@
 
       .chair-message-side {
         padding-left: 0;
-        padding-top: 2rem;
+        padding-top: 1.75rem;
         border-left: none;
         border-top: 3px solid #B00020;
       }
@@ -532,34 +530,28 @@
         align-items: center;
       }
 
-      .tier-cochairs,
-      .tier-members {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .tier-cochairs .committee-card:nth-child(1),
-      .tier-cochairs .committee-card:nth-child(2) {
-        grid-column: auto;
-      }
-
-      .tier-cochairs .committee-card,
-      .tier-members .committee-card {
-        width: min(320px, 100%);
-      }
-      
-       /*increased gap between cards in 3rd row */
-    .committee-pyramid > .tier-members:nth-child(3) {
-      gap: 3.3rem; 
-    }
-      
-      .committee-pyramid > .tier-members:last-child {
+      .page-about .tier-cochairs,
+      .page-about .tier-members,
+      .page-about .committee-pyramid > .tier-members:last-child {
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 2rem;
+        gap: 1.5rem;
+      }
+
+      .page-about .tier-cochairs .committee-card:nth-child(1),
+      .page-about .tier-cochairs .committee-card:nth-child(2) {
+        grid-column: auto;
+      }
+
+      .page-about .tier-cochairs .committee-card,
+      .page-about .tier-members .committee-card {
+        width: min(300px, 100%);
+      }
+
+      .page-about .committee-pyramid > .tier-members:nth-child(3) {
+        gap: 1.5rem;
       }
 
       .committee-card {
@@ -590,7 +582,6 @@
         <a href="contact.html">Contact</a>
         <a class="nav-cta" href="registration.html">Register</a>
       </nav>
-
     </div>
   </header>
 
@@ -626,7 +617,7 @@
 
               <div class="chair-image-container">
                 <img
-                  src="Assets/Mapule2.jpg"
+                  src="Assets/MapsTest1.png"
                   alt="Mapule Nhlapo"
                   class="chair-message-image"
                 >
@@ -680,9 +671,7 @@
 
     <!-- Organizing committee -->
     <section class="section section-committee">
-
       <div class="committee-heading-block">
-
         <h2>Organizing Committee</h2>
 
         <p>
@@ -768,9 +757,9 @@
             <div class="committee-card">
               <div class="committee-profile-pic">
                 <img
-                  src="Assets/Gideon-Kiprotich.jpg"
+                  src="Assets/GidTest.png"
                   style="object-position: 50% 5%;"
-                  alt="Itumeleng Malatji"
+                  alt="Gideon Kiprotich"
                 >
               </div>
 
@@ -781,7 +770,7 @@
                 <div class="committee-logo">
                   <img
                     src="Assets/APHRC-logo.png"
-                    alt="University of the Witwatersrand Logo"
+                    alt="APHRC Logo"
                   >
                 </div>
               </div>
@@ -791,7 +780,7 @@
               <div class="committee-profile-pic">
                 <img
                   src="Assets/Itumeleng.jpg"
-                  alt="Gideon Kiprotich"
+                  alt="Itumeleng Malatji"
                 >
               </div>
 
@@ -811,7 +800,7 @@
             <div class="committee-card">
               <div class="committee-profile-pic">
                 <img
-                  src="Assets/Floris Swanepoel.jpg"
+                  src="Assets/FloTest.png"
                   alt="Floris Swanepoel"
                 >
               </div>
@@ -861,7 +850,7 @@
                 <img
                   src="Assets/person-place.png"
                   style="object-position: 85% 5%;"
-                  alt="Amanda Jankowitz"
+                  alt="Naomi Njenga"
                 >
               </div>
 
@@ -872,7 +861,7 @@
                 <div class="committee-logo">
                   <img
                     src="Assets/APHRC-logo.png"
-                    alt="University of the Witwatersrand Logo"
+                    alt="APHRC Logo"
                   >
                 </div>
               </div>
@@ -882,7 +871,7 @@
               <div class="committee-profile-pic">
                 <img
                   src="Assets/Jasmaine Genade.jpg"
-                  alt="Naomi Njenga"
+                  alt="Jasmine Genade"
                 >
               </div>
 
@@ -922,35 +911,14 @@
 
           </div>
 
-          <!-- Members row 3 -->
+          <!-- Members row 3 (5 members) -->
           <div class="committee-tier tier-members">
 
             <div class="committee-card">
               <div class="committee-profile-pic">
                 <img
-                  src="Assets/person-place.png"
-                  alt="Member Name "
-                >
-              </div>
-
-              <div class="committee-info">
-                <h4>Morris Mbogo</h4>
-                <p class="committee-role">Key Member</p>
-
-                <div class="committee-logo">
-                  <img
-                    src="Assets/APHRC-logo.png"
-                    alt="Institution Logo"
-                  >
-                </div>
-              </div>
-            </div>
-
-            <div class="committee-card">
-              <div class="committee-profile-pic">
-                <img
                   src="Assets/Eudora Manchu.jpeg"
-                  alt="Member Name "
+                  alt="Morris Mbogo"
                 >
               </div>
 
@@ -971,7 +939,49 @@
               <div class="committee-profile-pic">
                 <img
                   src="Assets/person-place.png"
-                  alt="Member Name "
+                  alt="Eudora Manchu"
+                >
+              </div>
+
+              <div class="committee-info">
+                <h4>Morris Mbogo </h4>
+                <p class="committee-role">Key Member</p>
+
+                <div class="committee-logo">
+                  <img
+                    src="Assets/APHRC-logo.png"
+                    alt="Institution Logo"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="committee-card">
+              <div class="committee-profile-pic">
+                <img
+                  src="Assets/Nomhle Maje.jpeg"
+                  alt="Amanda Jankowitz"
+                >
+              </div>
+
+              <div class="committee-info">
+                <h4>Nomhle Maje</h4>
+                <p class="committee-role">Key Member</p>
+
+                <div class="committee-logo">
+                  <img
+                    src="Assets/PHRUnew.png"
+                    alt="Institution Logo"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="committee-card">
+              <div class="committee-profile-pic">
+                <img
+                  src="Assets/AmandaV2.jpg"
+                  alt="Nomhle Maje"
                 >
               </div>
 
@@ -991,13 +1001,13 @@
             <div class="committee-card">
               <div class="committee-profile-pic">
                 <img
-                  src="Assets/Nomhle Maje.jpeg"
-                  alt="Member Name 4"
+                  src="Assets/Masego Ntoagae.jpeg"
+                  alt="New Committee Member"
                 >
               </div>
 
               <div class="committee-info">
-                <h4>Nomhle Maje</h4>
+                <h4>Masego Ntoagae</h4>
                 <p class="committee-role">Key Member</p>
 
                 <div class="committee-logo">
