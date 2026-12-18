@@ -7,6 +7,10 @@
   <link rel="stylesheet" href="css/styles.css" />
 
   <style>
+    .page-past-years .section {
+      padding: 1.5rem 0;
+    }
+
     /* Page hero */
     .about-hero {
       position: relative;
@@ -48,12 +52,21 @@
 
     .section-stats {
       background: #ffffff;
+      padding-top: 1rem;
     }
 
     .section-stats h2.stats-heading {
       text-align: center;
       color: #000000;
-      margin-bottom: 2.5rem;
+      margin-top: 0;
+      margin-bottom: 1.75rem;
+    }
+
+    .previous-years-heading {
+      text-align: center;
+      color: #000000;
+      margin-top: 0;
+      margin-bottom: 1.25rem;
     }
 
     .stats-grid {
@@ -113,12 +126,13 @@
       background-image: url('Assets/library-icon.png');
     }
 
-   .stat-card:hover {
-     transform: translateY(-4px);
-    box-shadow:
-      0 0 12px rgba(182, 0, 0, 0.18),
-      0 8px 20px rgba(0, 0, 0, 0.10);
-  }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 0 12px rgba(182, 0, 0, 0.18),
+        0 8px 20px rgba(0, 0, 0, 0.10);
+    }
+
     .stat-card span {
       position: relative;
       z-index: 1;
@@ -152,7 +166,7 @@
     .page-past-years .cards-grid {
       grid-template-columns: 1fr;
       gap: 2rem;
-      margin-top: 2rem;
+      margin-top: 0.5rem;
     }
 
     .card {
@@ -185,7 +199,7 @@
     }
 
     .card-2026 {
-      background-image: url('Assets/RedCap2026.jpeg');
+      background-image: url('Assets/2026Test4.png');
     }
 
     .card-2025 {
@@ -278,10 +292,11 @@
 
     <section class="section">
       <div class="container container-wide">
+        <h2 class="previous-years-heading">Previous Years</h2>
         <div class="cards-grid">
           <article class="card card-2026">
             <h3>2026: Cape Town, South Africa</h3>
-            <p>Hosted by the University of Cape Town in Cape Town, South Africa. Building on the momentum of previous gatherings, the symposium featured inspiring keynote sessions, hands-on technical workshops, and collaborative discussions focused on advancing data capture, governance, and research innovation across Africa.</p>
+            <p>Hosted by the University of Cape Town in Cape Town, South Africa. Building on the momentum of previous gatherings, the symposium welcomed 89 participants as well as featured inspiring keynote sessions, hands-on technical workshops, and collaborative discussions focused on advancing data capture, governance, and research innovation across Africa.</p>
           </article>
           <article class="card card-2025">
             <h3>2025: Durban, South Africa</h3>
